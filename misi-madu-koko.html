@@ -851,6 +851,7 @@
         .slot{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 10px;box-sizing:border-box;border:2px dashed #ab9086;border-radius:10px;background:#faf3ef;font-size:1.3rem;font-weight:bold;vertical-align:middle;margin:0 3px;color:var(--primary-color)}
         .slot.filled{border-style:solid;border-color:#4caf50;background:#e8f5e9;color:#2e7d32}
         .slot.bad{border-color:#e53935;background:#ffebee;animation:shake .4s}
+        .slot.chosen{border-style:solid;border-color:#ab9086;background:#fff}
         @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
         .eq-row{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px;margin:12px 0}
         .eq-row .slot{min-width:56px;height:56px;font-size:1.8rem}
@@ -1021,6 +1022,11 @@
                 <div class="zone" id="ap-ground"><div class="zone-title">Di tanah</div></div>
                 <div class="zone" id="ap-basket" style="min-width:170px;"><div class="zone-title">🧺 Keranjang: <span class="slot" id="ap-total" style="min-width:60px;">?</span></div></div>
             </div>
+            <div id="ap-answer" class="hide">
+                <p style="text-align:center;"><strong>Ada berapa apel semuanya? Seret angkanya ke keranjang 🧺</strong></p>
+                <div class="bank"><span class="tile">4</span><span class="tile">10</span><span class="tile">3</span><span class="tile">7</span></div>
+                <div style="text-align:center;"><button class="btn-action" id="ap-check" disabled>Cek Jawaban ✓</button></div>
+            </div>
             <div class="quiz-feedback" id="ap-fb"></div>
         </div>
 
@@ -1103,7 +1109,7 @@ const TEACHER_NOTES = {
     3: `<div class="t-block">Fase <b>abstrak/simbolik</b>: klik untuk menampilkan penjelasan satu per satu, lalu bimbing siswa menyusun 5 + 4 = ?<div class="t-qa"><span class="qg">Tanya:</span> "Apa arti tanda +? Apa arti tanda =?" <span class="ag">→ ditambah/digabung dengan; hasil totalnya adalah.</span></div></div>`,
     4: `<div class="t-block">Toples dari meja Koko maupun keranjang Bona bisa diseret ke lemari dalam urutan bebas. Jumlah total toples madu muncul otomatis. Setelah muncul tulisan "Ceritakan Caramu!", biarkan siswa bercerita ke teman sebangku tanpa layar.<div class="t-qa"><span class="ag">Contoh: "Awalnya Koko punya 5 toples madu. Lalu Bona beri 4 lagi. Jadi digabung di lemari, totalnya ada 9!"</span></div></div>`,
     5: `<div class="t-block">Bandingkan menghitung dari 1 dengan <b>hitung maju</b> (5 di kepala, lanjut 6, 7, 8, 9). Tantangan 2 memperkenalkan kapasitas dan nilai tempat puluhan–satuan secara informal; cukup diskusi lisan.<ul><li>Dorong siswa menjelaskan alasannya, bukan hanya jawabannya.</li></ul></div>`,
-    6: `<div class="t-block">Latihan individu. Apel: seret 7 lalu 3 apel ke keranjang. Ikan: seret kata, angka, dan simbol ke kotak yang tepat; kotak yang salah akan bergetar merah dan siswa dapat mencoba lagi. Perhatikan siswa yang memilih "dikurang" atau "−".<div class="t-qa"><span class="qg">Pengayaan:</span> "Kalau Koko dapat 6 ikan lagi, kalimat matematikanya bagaimana?"</div></div>`
+    6: `<div class="t-block">Latihan individu. Apel: seret 7 lalu 3 apel ke keranjang, lalu seret angka jumlahnya ke keranjang dan tekan "Cek Jawaban". Jika salah, kotak bergetar dan siswa boleh mencoba lagi. Perhatikan siswa yang memilih 4 (mengurangi) atau 7/3 (hanya menyebut salah satu kelompok). Ikan: seret kata, angka, dan simbol ke kotak yang tepat; kotak yang salah akan bergetar merah dan siswa dapat mencoba lagi. Perhatikan siswa yang memilih "dikurang" atau "−".<div class="t-qa"><span class="qg">Pengayaan:</span> "Kalau Koko dapat 6 ikan lagi, kalimat matematikanya bagaimana?"</div></div>`
 };
 function updateTeacherPanel(n) { $('teacher-step').innerHTML = TEACHER_NOTES[n] || TEACHER_NOTES[1]; }
 function openTeacher() { $('scrim').classList.add('open'); $('drawer').classList.add('open'); }
@@ -1219,12 +1225,38 @@ function countOn() {
 function buildApples() {
     $('ap-hand').insertAdjacentHTML('beforeend', jars(7, 'apple')); $('ap-ground').insertAdjacentHTML('beforeend', jars(3, 'apple'));
     initMover([...document.querySelectorAll('#ap-hand .item, #ap-ground .item')], $('ap-basket'), el => $('ap-basket').appendChild(el), (n, total) => {
-        if (n === total) {
-            $('ap-total').textContent = total; $('ap-total').classList.add('filled');
-            $('ap-fb').innerHTML = '🎉 Betul! 7 + 3 = 10 apel!'; $('ap-fb').classList.add('show', 'feedback-correct');
-            setTimeout(() => $('lat2').classList.add('show'), 700);
-        }
+        if (n === total) $('ap-answer').classList.remove('hide');
     });
+
+    const ANSWER = 7 + 3;
+    const slot = $('ap-total'), btn = $('ap-check'), fb = $('ap-fb');
+    let solved = false;
+
+    // 1) Seret angka ke keranjang: hanya menaruh pilihan, belum dinilai
+    document.querySelectorAll('#ap-answer .tile').forEach(t =>
+        dragify(t, () => solved ? [] : [$('ap-basket')], el => {
+            slot.textContent = el.textContent.trim();
+            slot.classList.add('chosen');
+            btn.disabled = false;
+            fb.classList.remove('show', 'feedback-wrong', 'feedback-correct');
+        }));
+
+    // 2) Tombol Cek Jawaban: baru ada respon
+    btn.onclick = () => {
+        if (+slot.textContent === ANSWER) {
+            solved = true; btn.disabled = true;
+            slot.classList.remove('chosen'); slot.classList.add('filled');
+            fb.innerHTML = '🎉 Betul! 7 + 3 = 10 apel!';
+            fb.classList.remove('feedback-wrong'); fb.classList.add('show', 'feedback-correct');
+            setTimeout(() => $('lat2').classList.add('show'), 700);
+        } else {
+            btn.disabled = true;
+            slot.classList.add('bad');
+            fb.innerHTML = '🤔 Belum tepat. Hitung lagi semua apel di keranjang, lalu coba lagi!';
+            fb.classList.remove('feedback-correct'); fb.classList.add('show', 'feedback-wrong');
+            setTimeout(() => { slot.classList.remove('bad', 'chosen'); slot.textContent = '?'; }, 600);
+        }
+    };
 }
 
 /* ===== Reveal tanya-jawab / berurutan ===== */
