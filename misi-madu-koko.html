@@ -1101,7 +1101,7 @@ const TEACHER_NOTES = {
     1: `<div class="t-block">Putar animasi bersama, lalu ajukan pertanyaan satu per satu (klik untuk memunculkan jawaban). Pastikan siswa menyebut: 5 toples (pagi) dan 4 toples (dari Bona).<div class="t-qa"><span class="qg">Tanya:</span> "Pernahkah kalian mendapat tambahan barang dari teman? Apa yang kalian lakukan dengan barang itu?"</div></div>`,
     2: `<div class="t-block">Fase <b>piktorial</b>: ubah cerita menjadi gambar. Minta siswa menjawab kompak untuk "semakin banyak atau semakin sedikit?". Di bagian Merancang Representasi, klik tombol 3 kali untuk memunculkan kotak, lalu panggil siswa bergantian menyeret toples. Sistem menghitung 1 sampai 9 setiap toples masuk.<ul><li>Ajak seluruh kelas ikut menghitung bersuara.</li></ul></div>`,
     3: `<div class="t-block">Fase <b>abstrak/simbolik</b>: klik untuk menampilkan penjelasan satu per satu, lalu bimbing siswa menyusun 5 + 4 = ?<div class="t-qa"><span class="qg">Tanya:</span> "Apa arti tanda +? Apa arti tanda =?" <span class="ag">→ ditambah/digabung dengan; hasil totalnya adalah.</span></div></div>`,
-    4: `<div class="t-block">Toples dari keranjang Bona baru bisa diseret setelah 5 toples di meja masuk lemari (urutan 5 lalu 4). Total muncul otomatis di toples terakhir. Setelah muncul tulisan "Ceritakan Caramu!", biarkan siswa bercerita ke teman sebangku tanpa layar.<div class="t-qa"><span class="ag">Contoh: "Awalnya Koko punya 5 toples madu. Lalu Bona beri 4 lagi. Jadi digabung di lemari, totalnya ada 9!"</span></div></div>`,
+    4: `<div class="t-block">Toples dari meja Koko maupun keranjang Bona bisa diseret ke lemari dalam urutan bebas. Jumlah total toples madu muncul otomatis. Setelah muncul tulisan "Ceritakan Caramu!", biarkan siswa bercerita ke teman sebangku tanpa layar.<div class="t-qa"><span class="ag">Contoh: "Awalnya Koko punya 5 toples madu. Lalu Bona beri 4 lagi. Jadi digabung di lemari, totalnya ada 9!"</span></div></div>`,
     5: `<div class="t-block">Bandingkan menghitung dari 1 dengan <b>hitung maju</b> (5 di kepala, lanjut 6, 7, 8, 9). Tantangan 2 memperkenalkan kapasitas dan nilai tempat puluhan–satuan secara informal; cukup diskusi lisan.<ul><li>Dorong siswa menjelaskan alasannya, bukan hanya jawabannya.</li></ul></div>`,
     6: `<div class="t-block">Latihan individu. Apel: seret 7 lalu 3 apel ke keranjang. Ikan: seret kata, angka, dan simbol ke kotak yang tepat; kotak yang salah akan bergetar merah dan siswa dapat mencoba lagi. Perhatikan siswa yang memilih "dikurang" atau "−".<div class="t-qa"><span class="qg">Pengayaan:</span> "Kalau Koko dapat 6 ikan lagi, kalimat matematikanya bagaimana?"</div></div>`
 };
@@ -1190,16 +1190,15 @@ function buildS6() {
         <div class="zone" id="s6-table"><div class="zone-title">🪵 Meja Koko</div>${jars(5)}</div>
         <div style="text-align:center;"><div class="total-badge" id="s6-total">Total: ?</div>
             <div class="cupboard" id="s6-cup"><div class="shelf"></div><div class="shelf"></div></div>
-            <div id="s6-koko" style="display:inline-block;"><img src="assets/koko-lompat.png" alt="Koko" style="width:110px;"></div></div>
+            <div id="s6-koko" style="display:inline-block;"><img src="assets/koko-lompat.png" alt="Koko" style="width:110px;"></div>
+            <div id="s6-eq" class="hide" style="font-size:2rem;font-weight:bold;color:#e65100;margin-top:6px;">5 + 4 = 9</div></div>
         <div class="zone" id="s6-basket"><div class="zone-title">🧺 Keranjang Bona</div>${jars(4)}</div></div>
         <div class="banner" id="s6-banner">🎺 Yeay, kalian telah berhasil membantu Koko! 🎺</div>
         <div class="pause-card hide" id="s6-pause"><div style="font-size:2rem">⏸</div><h3 style="margin:4px 0;">Ceritakan Caramu!</h3>
             <p>Balik badan ke teman sebangkumu dan ceritakan: <em>"Awalnya Koko punya 5 toples madu..."</em></p>
             <button class="btn-action" onclick="$('s6-pause').classList.add('hide')">Selesai bercerita ✓</button></div>`;
     const tbl = [...document.querySelectorAll('#s6-table .item')], bsk = [...document.querySelectorAll('#s6-basket .item')], cup = $('s6-cup');
-    bsk.forEach(i => i.classList.add('locked'));
     initMover(tbl.concat(bsk), cup, el => [...cup.children].find(s => s.children.length < 5).appendChild(el), (n, total) => {
-        if (n === 5) bsk.forEach(i => i.classList.remove('locked'));
         if (n === total) {
             $('s6-total').textContent = 'Total: ' + total; fanfare(); $('s6-koko').classList.add('bounce'); $('s6-banner').classList.add('show');
             setTimeout(() => $('s6-pause').classList.remove('hide'), 2500);
