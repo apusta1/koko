@@ -1201,6 +1201,7 @@ function buildS6() {
     initMover(tbl.concat(bsk), cup, el => [...cup.children].find(s => s.children.length < 5).appendChild(el), (n, total) => {
         if (n === total) {
             $('s6-total').textContent = 'Total: ' + total; fanfare(); $('s6-koko').classList.add('bounce'); $('s6-banner').classList.add('show');
+            setTimeout(() => $('s6-eq').classList.remove('hide'), 1000);
             setTimeout(() => $('s6-pause').classList.remove('hide'), 2500);
         }
     });
