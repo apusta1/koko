@@ -671,7 +671,7 @@
             z-index: 2;
         }
 
-        /* ===== FEEDBACK PEMBAGIAN ADIL (Langkah 4) ===== */
+        /* ===== FEEDBACK PEMBAGIAN RATA (Langkah 4) ===== */
         .level-feedback {
             display: none;
             text-align: center;
@@ -816,6 +816,18 @@
         .nav-arrow-btn:hover {
             background-color: #4e342e;
         }
+            .partisi-box { background:#e8f5e9; padding:12px; border-radius:6px; margin:10px 0; }
+        .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; align-items:center; }
+        .chip { border:2px solid #ab9086; background:#fff; border-radius:16px; padding:4px 12px; cursor:pointer; font:inherit; }
+        .chip.on { background:#ff9800; color:#fff; border-color:#e65100; }
+        .tray { display:flex; flex-wrap:wrap; gap:6px; padding:8px; background:#fff; border:2px solid #8d6e63; border-radius:8px; }
+        .tg { display:flex; flex-wrap:wrap; gap:3px; align-content:center; padding:6px; border:2px solid #4caf50; border-radius:6px; background:#f1f8e9; max-width:140px; }
+        .tg.tr { border:2px dashed #e53935; background:#ffebee; }
+        .tg i { width:16px; height:16px; border-radius:50%; background:#6d4c41; display:inline-block; }
+        .tg span { font-size:.8rem; font-weight:bold; width:100%; }
+        .tray-eq { font-weight:bold; color:#e65100; margin-top:6px; }
+        .quiz-input-row { margin:10px 0; }
+        .quiz-input-row .qi { width:64px; padding:6px; font-size:1rem; margin:0 4px; }
     </style>
 </head>
 <body>
@@ -865,7 +877,7 @@
             </p>
             <p>
                 Koko mengeluarkan 1 toples penuh berisi <strong>12 keping kue kering cokelat</strong>. 
-                Koko ingin membagikannya secara adil ke dalam <strong>4 piring</strong>.
+                Koko ingin membagi rata kue itu ke dalam <strong>4 piring</strong>.
             </p>
             
             <!-- VIDEO + GAMBAR di halaman depan (step 1) -->
@@ -882,7 +894,7 @@
 	    <div class="qa-reveal-group" id="step1-questions">
                 <div class="reflection-box qa-reveal-item" style="margin-bottom:12px;">
                     <div class="qa-question"><strong>Pertanyaan:</strong> Apa tantangan yang sedang dihadapi Koko?</div>
-                    <div class="qa-answer"><em>Jawab: Koko ingin membagi kue kepada teman-temannya secara merata adil</em></div>
+                    <div class="qa-answer"><em>Jawab: Koko ingin membagi kue kepada teman-temannya secara merata</em></div>
                 </div>
                 <div class="reflection-box qa-reveal-item" style="margin-bottom:12px;">
                     <div class="qa-question"><strong>Pertanyaan:</strong> Bagaimana caranya kita membantu Koko?</div>
@@ -917,19 +929,19 @@
                 <li><strong>Benda 1:</strong> 1 Toples berisi <span style="color:#e65100; font-weight:bold;">12 Kue Kering</span></li>
                 <li><strong>Benda 2:</strong> <span style="color:#e65100; font-weight:bold;">4 Piring Kosong</span> (untuk 4 beruang)</li>
             </ul>
-            <p>Bagaimanakah langkah pertama yang harus dilakukan Koko untuk memindahkannya? Apakah dibagi asal saja? Atau dibagi teratur?</p>
+            <p>Bagaimanakah langkah pertama yang harus dilakukan Koko untuk memindahkannya? Apakah kue ditaruh tanpa aturan? Atau dibagi dengan aturan yang jelas, yaitu bergiliran?</p>
             
             <!-- GAMBAR LANGKAH 2 - LEBIH BESAR DAN MEMENUHI DIV -->
             <div class="clue-images" id="clueChoices">
                 <div class="clue-item" data-choice="wrong">
-                    <img src="assets/acak.png" alt="dibagi acak">
-                    <span class="clue-label">🍪 Dibagi Acak</span>
-                    <span class="clue-desc">Kue diletakkan sembarangan</span>
+                    <img src="assets/acak.png" alt="dibagi tanpa aturan">
+                    <span class="clue-label">🍪 Tanpa Aturan</span>
+                    <span class="clue-desc">Kue ditaruh tanpa urutan, hasilnya belum tentu sama banyak</span>
                 </div>
                 <div class="clue-item" data-choice="correct">
-                    <img src="assets/adil.png" alt="dibagi teratur">
-                    <span class="clue-label">🍪 Dibagi Rata</span>
-                    <span class="clue-desc">Setiap piring mendapat sama</span>
+                    <img src="assets/adil.png" alt="dibagi bergiliran">
+                    <span class="clue-label">🍪 Bergiliran</span>
+                    <span class="clue-desc">Satu kue tiap piring secara bergiliran, hasilnya pasti sama banyak</span>
                 </div>
             </div>
 
@@ -941,7 +953,7 @@
 
         <!-- TAHAP 3: MEMPELAJARI KONSEP -->
         <div id="step-3" class="step-content">
-            <h2>3: Konsep Berbagi Adil (Fair Sharing)</h2>
+            <h2>3: Konsep Bagi Rata &amp; Partisi</h2>
             <p>
                 Cara paling aman agar semua mendapat bagian yang sama adalah dengan membagikannya 
                 <strong>satu per satu secara bergiliran</strong> sampai kue di toples habis.
@@ -963,6 +975,20 @@
                 <img src="assets/scene-picnic.png" alt="Ilustrasi pembagian rata" style="max-width:100%; height:auto; border-radius:8px; background:#fff3e0; padding:8px;">
             </div>
 
+            <div class="partisi-box">
+                <strong>Cara lain: Partisi dengan baki (bar)</strong>
+                <p style="margin:6px 0;">Letakkan kue berjajar di satu baki panjang. Buat <b>sekat (partisi)</b> sehingga baki terbagi menjadi bagian-bagian yang <b>sama besar</b>. Kue yang tidak cukup untuk satu bagian utuh menjadi <b>sisa</b>.</p>
+                <div class="chips" id="tray-total"><span>Jumlah kue:</span>
+                    <button type="button" class="chip" onclick="traySet('total',12)">12</button>
+                    <button type="button" class="chip" onclick="traySet('total',13)">13</button></div>
+                <div class="chips" id="tray-mode">
+                    <button type="button" class="chip" onclick="traySet('mode','parts')">Tentukan jumlah bagian</button>
+                    <button type="button" class="chip" onclick="traySet('mode','size')">Tentukan isi tiap bagian</button></div>
+                <div class="chips" id="tray-val"></div>
+                <div class="tray" id="tray-view"></div>
+                <div class="tray-eq" id="tray-eq"></div>
+            </div>
+
             <div class="step-nav-bottom">
                 <button class="nav-arrow-btn nav-prev" onclick="switchStep(2)">← Sebelumnya</button>
                 <button class="nav-arrow-btn nav-next" onclick="switchStep(4)">Lanjut →</button>
@@ -980,6 +1006,8 @@
                     <option value="2">Level 2: 12 Kue ÷ 4 Piring</option>
                     <option value="3">Level 3: 15 Kue ÷ 5 Piring</option>
                     <option value="4">Level 4: 20 Kue ÷ 5 Piring</option>
+                    <option value="5">Level 5: 13 Kue ÷ 4 Piring (ada sisa)</option>
+                    <option value="6">Level 6: 26 Kue ÷ 6 Piring (ada sisa)</option>
                 </select>
                 <button class="btn-action" onclick="resetGame()">Reset Kue</button>
             </div>
@@ -1009,13 +1037,13 @@
             
             <div class="qa-reveal-group" id="step5-reflections">
                 <div class="reflection-box qa-reveal-item" style="margin-bottom:12px;">
-                    <div class="qa-question"><strong>Refleksi 1:</strong> Apakah cara membagi satu per satu (fair sharing) berhasil memecahkan masalah Koko?</div>
+                    <div class="qa-question"><strong>Refleksi 1:</strong> Apakah cara membagi satu per satu bergiliran berhasil memecahkan masalah Koko?</div>
                     <div class="qa-answer"><em>Jawab: Ya, karena seluruh piring terisi sama banyak tanpa ada yang iri!</em></div>
                 </div>
 
                 <div class="reflection-box qa-reveal-item" style="margin-bottom:12px;">
-                    <div class="qa-question"><strong>Refleksi 2:</strong> Mengapa tidak menaruh kue secara acak?</div>
-                    <div class="qa-answer"><em>Jawab: Jika acak, pembagian tidak adil (ada yang dapat sedikit, ada yang banyak).</em></div>
+                    <div class="qa-question"><strong>Refleksi 2:</strong> Mengapa Koko membagi satu per satu bergiliran, bukan menaruh kue tanpa aturan?</div>
+                    <div class="qa-answer"><em>Jawab: Tanpa aturan, hasilnya bisa kebetulan sama, tetapi tidak bisa dipastikan. Dengan bergiliran, setiap piring pasti mendapat jumlah yang sama.</em></div>
                 </div>
 
                 <div class="reflection-box qa-reveal-item" style="background-color: #fff3e0; border-left-color: #ff9800;">
@@ -1031,7 +1059,7 @@
             <div id="celebration-box" class="celebration">
                 <div style="font-size: 50px;">🥳🎈🐻🍪✨</div>
                 <h3 style="color:#d84315; margin:5px 0;">Hore! Pesta Teh Koko Sukses Besar!</h3>
-                <p>Kamu hebat telah menguasai konsep pembagian dengan adil! High-five dulu! ✋</p>
+                <p>Kamu hebat telah menguasai konsep bagi rata dan partisi! High-five dulu! ✋</p>
                 <!-- gambar selebrasi -->
                 <img src="assets/koko-selebrasi(1).png" alt="Koko selebrasi" style="max-width:100%; margin-top:8px;">
             </div>
@@ -1045,9 +1073,9 @@
         <!-- TAHAP 6: KUIS / CEK PEMAHAMAN -->
         <div id="step-6" class="step-content">
             <h2>6: Cek Pemahaman (Kuis)</h2>
-            <p>Ayo uji pemahamanmu! Jawab 3 soal berikut satu per satu.</p>
+            <p>Ayo uji pemahamanmu! Jawab 7 soal berikut satu per satu.</p>
 
-            <div class="quiz-item" data-answer="2" data-feedback="🎉 Betul! 10 kue dibagi 5 piring, tiap piring dapat 2 kue!">
+            <div class="quiz-item" data-answer="2" data-hint="💡 Belum tepat. Tulis dulu: 10 ÷ 5 = ?  Cek jawabanmu dengan perkalian: 5 × ? = 10." data-feedback="🎉 Betul! 10 ÷ 5 = 2. Tiap piring dapat 2 kue. Cek: 5 × 2 = 10.">
                 <div class="quiz-image"><img src="assets/quiz-item-1.png" alt="Ilustrasi Soal 1"></div>
                 <div class="quiz-question">
                     <strong>Soal 1:</strong> Ada 10 kue yang akan dibagi rata ke 5 piring. Berapa banyak kue pada setiap piring?
@@ -1061,10 +1089,21 @@
                 <div class="quiz-feedback"></div>
             </div>
 
-            <div class="quiz-item" data-answer="3" data-feedback="🎉 Tepat! Diperlukan 3 keranjang supaya semua mainan masuk!">
+            <div class="quiz-item" data-answer="a" data-hint="💡 Belum tepat. Kue dibagi ke piring, jadi kuenya <b>dibagi</b>, bukan dikurangi atau dikalikan." data-feedback="🎉 Tepat! 12 ÷ 4 = 3. Kalimat pembagian: jumlah kue ÷ jumlah piring = kue tiap piring. Cek: 4 × 3 = 12.">
+                <div class="quiz-question"><strong>Soal 2:</strong> Koko membagi rata 12 kue ke 4 piring. Kalimat matematika mana yang cocok?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-value="b">12 − 4 = 8</button>
+                    <button class="quiz-option" data-value="a">12 ÷ 4 = 3</button>
+                    <button class="quiz-option" data-value="c">12 × 4 = 48</button>
+                    <button class="quiz-option" data-value="d">4 ÷ 12 = 3</button>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-item" data-answer="3" data-hint="💡 Belum tepat. Berapa kali kamu bisa mengambil 3 dari 9? Coba: 9 − 3 − 3 − ... sampai habis." data-feedback="🎉 Tepat! 9 ÷ 3 = 3, atau 3 + 3 + 3 = 9. Diperlukan 3 keranjang.">
                 <div class="quiz-image"><img src="assets/quiz-item-2.png" alt="Ilustrasi Soal 2"></div>
                 <div class="quiz-question">
-                    <strong>Soal 2:</strong> Ada 9 mainan tergeletak di lantai. Setiap keranjang hanya dapat memuat 3 mainan. Berapa keranjang yang diperlukan supaya semua mainan masuk ke keranjang?
+                    <strong>Soal 3:</strong> Ada 9 mainan tergeletak di lantai. Setiap keranjang hanya dapat memuat 3 mainan. Berapa keranjang yang diperlukan supaya semua mainan masuk ke keranjang?
                 </div>
                 <div class="quiz-options">
                     <button class="quiz-option" data-value="9">9</button>
@@ -1075,16 +1114,45 @@
                 <div class="quiz-feedback"></div>
             </div>
 
-            <div class="quiz-item" data-answer="2" data-feedback="🎉 Benar! 11 mainan dibagi 3 per keranjang, sisa 2 mainan yang tidak muat!">
+            <div class="quiz-item" data-answer="a" data-hint="💡 Belum tepat. 12 ÷ 3 berarti 12 kue disekat menjadi <b>3 bagian yang sama besar</b>. Hitung kue di tiap bagian." data-feedback="🎉 Benar! 12 ÷ 3 = 4: baki disekat jadi 3 bagian sama besar, tiap bagian 4 kue (3 × 4 = 12). Bagian yang tidak sama besar bukan pembagian rata.">
+                <div class="quiz-question"><strong>Soal 4:</strong> Satu baki berisi 12 kue disekat (partisi) untuk menunjukkan 12 ÷ 3. Baki mana yang benar? (garis | adalah sekat)</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-value="b">🍪🍪🍪 | 🍪🍪🍪 | 🍪🍪🍪 | 🍪🍪🍪</button>
+                    <button class="quiz-option" data-value="c">🍪🍪🍪🍪🍪 | 🍪🍪🍪🍪 | 🍪🍪🍪</button>
+                    <button class="quiz-option" data-value="a">🍪🍪🍪🍪 | 🍪🍪🍪🍪 | 🍪🍪🍪🍪</button>
+                    <button class="quiz-option" data-value="d">🍪🍪🍪🍪🍪🍪 | 🍪🍪🍪🍪🍪🍪</button>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-item" data-answer="2" data-hint="💡 Belum tepat. Isi keranjang penuh dulu: 3 × 3 = 9. Lalu 11 − 9 = ?" data-feedback="🎉 Benar! 11 ÷ 3 = 3 sisa 2, sebab 3 × 3 + 2 = 11. Ada 2 mainan yang tidak muat.">
                 <div class="quiz-image"><img src="assets/quiz-item-3.png" alt="Ilustrasi Soal 3"></div>
                 <div class="quiz-question">
-                    <strong>Soal 3:</strong> Ada 11 mainan tergeletak di lantai. Setiap keranjang hanya dapat memuat 3 mainan. Setelah keranjang-keranjang terisi penuh, berapa mainan yang tidak dapat masuk ke keranjang?
+                    <strong>Soal 5:</strong> Ada 11 mainan tergeletak di lantai. Setiap keranjang hanya dapat memuat 3 mainan. Setelah keranjang-keranjang terisi penuh, berapa mainan yang tidak dapat masuk ke keranjang?
                 </div>
                 <div class="quiz-options">
                     <button class="quiz-option" data-value="3">3</button>
                     <button class="quiz-option" data-value="2">2</button>
                     <button class="quiz-option" data-value="1">1</button>
                     <button class="quiz-option" data-value="0">0</button>
+                </div>
+                <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-item" data-type="input" data-answer="4,2" data-hint="💡 Belum tepat. Bagi bergiliran: 6 × 4 = 24, lalu 26 − 24 = ? Sisa harus lebih kecil dari 6." data-feedback="🎉 Hebat! 26 ÷ 6 = 4 sisa 2, sebab 6 × 4 + 2 = 26. Sisa 2 lebih sedikit dari 6 piring, jadi tidak bisa dibagi rata lagi.">
+                <div class="quiz-question"><strong>Soal 6:</strong> Koko membagi rata 26 kue ke 6 piring. Isi kotak berikut.</div>
+                <div class="quiz-input-row">Tiap piring dapat <input type="number" min="0" class="qi" inputmode="numeric"> kue, sisa <input type="number" min="0" class="qi" inputmode="numeric"> kue.
+                    <button class="btn-action quiz-check" type="button">Cek Jawaban</button></div>
+                <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-item" data-answer="b" data-hint="💡 Belum tepat. Coba bagi bergiliran: 4 × 3 = 12. Masih ada kue yang tersisa? Apakah sisanya cukup untuk 1 putaran lagi (4 kue)?" data-feedback="🎉 Tepat! 13 ÷ 4 = 3 sisa 1, sebab 4 × 3 + 1 = 13. Sisa 1 kue tidak cukup untuk satu bagian lagi, jadi tidak bisa dibagi rata.">
+                <div class="quiz-question"><strong>Soal 7:</strong> Koko punya 13 kue untuk 4 piring. Pernyataan mana yang benar?</div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-value="a">Toples bisa kosong, tiap piring dapat 4 kue.</button>
+                    <button class="quiz-option" data-value="b">Tiap piring dapat 3 kue, dan 1 kue tersisa.</button>
+                    <button class="quiz-option" data-value="c">Tiap piring dapat 3 kue, tidak ada sisa.</button>
+                    <button class="quiz-option" data-value="d">Tiap piring dapat 1 kue, sisa 9 kue.</button>
                 </div>
                 <div class="quiz-feedback"></div>
             </div>
@@ -1164,22 +1232,23 @@
         const TEACHER_NOTES = {
             1: `<div class="t-block">Putar video pengantar bersama, lalu ajukan pertanyaan pemantik sebelum masuk ke masalah. Pastikan siswa memahami: 12 kue, 4 beruang, harus dibagi <b>sama rata</b>.
                 <div class="t-qa"><span class="qg">Tanya:</span> "Pernahkah kalian membagi kue atau permen ke teman-teman? Bagaimana caranya supaya semua kebagian sama banyak?"</div></div>`,
-            2: `<div class="t-block">Tunjukkan kedua gambar (dibagi acak vs dibagi rata) dan minta siswa membandingkan. Tekankan bahwa "petunjuk" di soal ini adalah jumlah kue (12) dan jumlah piring (4).
-                <div class="t-qa"><span class="qg">Tanya:</span> "Apa bedanya gambar 'dibagi acak' dan 'dibagi rata'? Mana yang adil untuk semua beruang?" <span class="ag">→ Dibagi rata, karena tidak ada yang iri.</span></div></div>`,
-            3: `<div class="t-block">Peragakan strategi <b>pengurangan berulang</b> dengan menggunakan benda konkrit seperti tutup botol, biji salak, atau daun: setiap putaran, ambil sejumlah kue sebanyak piring dan bagikan satu-satu ke tiap piring, lalu kurangi dari sisa di toples. Ulangi sampai toples habis. Banyaknya putaran = hasil bagi.
+            2: `<div class="t-block">Tunjukkan kedua gambar (tanpa aturan vs bergiliran) dan minta siswa membandingkan. Tekankan bahwa "petunjuk" di soal ini adalah jumlah kue (12) dan jumlah piring (4).
+                <div class="t-qa"><span class="qg">Tanya:</span> "Bisakah cara tanpa aturan kebetulan menghasilkan bagian yang sama? Cara mana yang <i>pasti</i> membuat semua piring sama banyak?" <span class="ag">→ Bisa kebetulan sama, tetapi tidak pasti. Cara bergiliran selalu menjamin bagian yang sama.</span></div></div>`,
+            3: `<div class="t-block">Peragakan strategi <b>pengurangan berulang</b> dengan menggunakan benda konkrit seperti tutup botol, biji salak, atau daun: setiap putaran, ambil sejumlah kue sebanyak piring dan bagikan satu-satu ke tiap piring, lalu kurangi dari sisa di toples. Ulangi sampai toples habis. Banyaknya putaran = hasil bagi. Lanjutkan dengan <b>partisi</b>: tunjukkan satu baki/bar berisi 12 kue, lalu buat sekat menjadi 4 bagian sama besar (12 ÷ 4 = 3) dan sebaliknya, sekat per 3 kue menghasilkan 4 bagian. Pada 13 kue, kue yang tidak cukup untuk satu bagian utuh menjadi sisa.
                 <div class="t-qa"><span class="qg">Tanya:</span> "Berapa kali kita mengambil 4 kue dari 12 kue sampai habis?" <span class="ag">→ 3 kali, artinya 12 : 4 = 3.</span></div></div>`,
-            4: `<div class="t-block">Dampingi siswa mencoba simulasi. Ingatkan agar kue dipindahkan <b>satu per satu bergiliran</b> ke tiap piring (bukan langsung dituang semua ke satu piring), agar strategi pembagian rata benar-benar terlihat. Feedback "kue terbagi adil" akan muncul otomatis ketika toples kosong dan semua piring berisi sama banyak, lalu hilang saat siswa berpindah level. Tugas siswa:
+            4: `<div class="t-block">Dampingi siswa mencoba simulasi. Ingatkan agar kue dipindahkan <b>satu per satu bergiliran</b> ke tiap piring (bukan langsung dituang semua ke satu piring), agar strategi pembagian rata benar-benar terlihat. Feedback "kue terbagi rata" akan muncul otomatis ketika toples kosong dan semua piring berisi sama banyak, lalu hilang saat siswa berpindah level. Tugas siswa:
                 <ul>
                     <li>Coba Level 1 (9 ÷ 3), Level 2 (12 ÷ 4), Level 3 (15 ÷ 5), dan Level 4 (20 ÷ 5).</li>
+                    <li>Level 5 (13 ÷ 4) dan Level 6 (26 ÷ 6) <b>bersisa</b>: bagikan bergiliran sampai sisa di toples lebih sedikit daripada jumlah piring. Tulis hasilnya, misalnya 26 ÷ 6 = 4 sisa 2.</li>
                     <li>Pastikan setiap piring berisi jumlah kue yang sama sebelum toples kosong.</li>
                     <li>Sebutkan hasil bagi untuk tiap level yang dicoba.</li>
                 </ul>
-                <div class="t-qa"><span class="ag">Contoh luaran: 20 kue dibagi 5 piring, tiap piring dapat 4 kue (20 : 5 = 4).</span></div></div>`,
+                <div class="t-qa"><span class="ag">Contoh luaran: 20 kue dibagi 5 piring, tiap piring dapat 4 kue (20 : 5 = 4). Contoh bersisa: 26 kue dibagi 6 piring, tiap piring 4 kue, sisa 2 (6 × 4 + 2 = 26).</span></div></div>`,
             5: `<div class="t-block">Kuatkan pemahaman lewat diskusi refleksi, lalu ajukan pertanyaan lanjutan tentang sisa pembagian sebagai jembatan ke Fase B. Tutup dengan selebrasi bersama kelas.
-                <div class="t-qa"><span class="qg">Refleksi:</span> Mengapa membagi satu per satu secara bergiliran lebih adil daripada membagi asal-asalan? <span class="ag">→ Karena tiap piring pasti mendapat jumlah yang sama, tidak ada yang lebih banyak atau sedikit.</span></div>
+                <div class="t-qa"><span class="qg">Refleksi:</span> Mengapa membagi bergiliran lebih tepat daripada menaruh kue tanpa aturan? <span class="ag">→ Karena aturan bergiliran menjamin tiap piring pasti sama banyak, sedangkan tanpa aturan hasil sama hanya kebetulan.</span></div>
                 <div class="t-qa"><span class="qg">Pengayaan:</span> Jika 13 kue dibagi 4 piring, apa yang terjadi? <span class="ag">→ Tiap piring dapat 3 kue, sisa 1 kue di toples (pengenalan awal konsep sisa pembagian).</span></div></div>`,
-            6: `<div class="t-block">Kuis cek pemahaman berisi 3 soal yang muncul bergantian; siswa harus menjawab benar soal saat ini sebelum soal berikutnya muncul. Soal 1 menguatkan konsep pembagian rata (partitive division) dalam konteks kue-piring. Soal 2 mengubah konteks menjadi soal pengelompokan (grouping) mainan-keranjang. Soal 3 memperkenalkan konsep sisa pembagian secara konkret.
-                <div class="t-qa"><span class="qg">Perhatikan:</span> Jika jawaban salah, opsi tersebut berkedip merah sesaat lalu siswa dapat mencoba lagi hingga menemukan jawaban yang benar; jawaban benar tidak langsung ditampilkan agar siswa tetap berpikir.</div></div>`
+            6: `<div class="t-block">Kuis berisi 7 soal dengan tipe beragam (pilihan angka, memilih kalimat matematika, membaca baki/partisi, isian angka, memilih pernyataan benar) yang muncul bergantian; siswa harus menjawab benar sebelum soal berikutnya muncul. Umpan balik setiap soal menuliskan persamaan (mis. 26 ÷ 6 = 4 sisa 2, sebab 6 × 4 + 2 = 26) sebagai jembatan dari gambar ke abstraksi.
+                <div class="t-qa"><span class="qg">Perhatikan:</span> Jawaban salah memunculkan petunjuk berupa persamaan, lalu siswa dapat mencoba lagi. Soal 6 dan 7 menguatkan sisa pembagian.</div></div>`
         };
         function updateTeacherPanel(n) {
             document.getElementById('teacher-step').innerHTML = TEACHER_NOTES[n] || TEACHER_NOTES[1];
@@ -1200,6 +1269,8 @@
             else if(level == 2) { totalCookies = 12; totalPlates = 4; }
             else if(level == 3) { totalCookies = 15; totalPlates = 5; }
             else if(level == 4) { totalCookies = 20; totalPlates = 5; }
+            else if(level == 5) { totalCookies = 13; totalPlates = 4; }
+            else if(level == 6) { totalCookies = 26; totalPlates = 6; }
             resetGame();
         }
 
@@ -1210,7 +1281,7 @@
             jar.innerHTML = '<div class="jar-label" id="jar-count"></div>';
             platesArea.innerHTML = '';
 
-            // Sembunyikan feedback pembagian adil setiap kali level di-reset/diganti[cite: 1]
+            // Sembunyikan feedback pembagian rata setiap kali level di-reset/diganti[cite: 1]
             const feedbackEl = document.getElementById('level-feedback');
             if (feedbackEl) {
                 feedbackEl.classList.remove('show');
@@ -1271,21 +1342,46 @@
             checkFairShare(jarCookies, plateCounts);
         }
 
-        // Tampilkan feedback singkat ketika kue sudah terbagi adil ke semua piring[cite: 1]
+        // Tampilkan feedback singkat ketika kue sudah terbagi rata ke semua piring[cite: 1]
         function checkFairShare(jarCookies, plateCounts) {
             const feedbackEl = document.getElementById('level-feedback');
             if (!feedbackEl) return;
-
-            const allEqual = plateCounts.length > 0 && plateCounts.every(c => c === plateCounts[0]);
-            const isFair = jarCookies === 0 && allEqual && plateCounts[0] > 0;
-
-            if (isFair) {
-                feedbackEl.innerHTML = `🎉 Hore! Kue sudah terbagi adil, setiap piring dapat <strong>${plateCounts[0]}</strong> kue!`;
+            const n = plateCounts.length, q = plateCounts[0], t = totalCookies;
+            const allEqual = n > 0 && plateCounts.every(c => c === q);
+            // selesai: semua piring sama banyak dan sisa di toples tidak cukup untuk satu putaran lagi
+            if (allEqual && q > 0 && jarCookies < n) {
+                feedbackEl.innerHTML = jarCookies === 0
+                    ? `🎉 Hore! Kue sudah terbagi rata, setiap piring dapat <strong>${q}</strong> kue!<br>${t} ÷ ${n} = ${q} &nbsp;(cek: ${n} × ${q} = ${t})`
+                    : `🎉 Setiap piring dapat <strong>${q}</strong> kue. Sisa <strong>${jarCookies}</strong> kue di toples tidak cukup untuk satu putaran lagi.<br>${t} ÷ ${n} = ${q} sisa ${jarCookies} &nbsp;(cek: ${n} × ${q} + ${jarCookies} = ${t})`;
                 feedbackEl.classList.add('show');
             } else {
                 feedbackEl.classList.remove('show');
                 feedbackEl.innerHTML = '';
             }
+        }
+
+        /* ===================== PARTISI: BAKI / BAR (Langkah 3) ===================== */
+        const tray = { total: 12, mode: 'parts', val: 4 };
+        function traySet(k, v) { tray[k] = v; trayRender(); }
+        function trayRender() {
+            const { total, mode, val } = tray;
+            const q = mode === 'parts' ? Math.floor(total / val) : val;
+            const g = mode === 'parts' ? val : Math.floor(total / val);
+            const r = total - q * g;
+            const mark = (id, test) => document.querySelectorAll('#' + id + ' .chip').forEach((b, i) => b.classList.toggle('on', test(b, i)));
+            mark('tray-total', b => +b.textContent === total);
+            mark('tray-mode', (b, i) => (i === 0) === (mode === 'parts'));
+            document.getElementById('tray-val').innerHTML = [2, 3, 4, 6].map(v =>
+                `<button type="button" class="chip${v === val ? ' on' : ''}" onclick="traySet('val',${v})">${v} ${mode === 'parts' ? 'bagian' : 'kue'}</button>`).join('');
+            const cells = n => '<i></i>'.repeat(n);
+            let html = '';
+            for (let i = 0; i < g; i++) html += `<div class="tg">${cells(q)}<span>${q} kue</span></div>`;
+            if (r) html += `<div class="tg tr">${cells(r)}<span>sisa ${r}</span></div>`;
+            document.getElementById('tray-view').innerHTML = html;
+            const res = mode === 'parts' ? q : g;
+            document.getElementById('tray-eq').innerHTML =
+                `${total} ÷ ${val} = ${res}${r ? ' sisa ' + r : ''} &nbsp;(cek: ${g} × ${q}${r ? ' + ' + r : ''} = ${total})<br>` +
+                (mode === 'parts' ? `${total} kue disekat jadi ${val} bagian sama besar, tiap bagian ${q} kue.` : `Tiap bagian berisi ${val} kue, ada ${g} bagian.`);
         }
 
         function triggerCelebration() {
@@ -1506,6 +1602,29 @@
                 const feedbackEl = item.querySelector('.quiz-feedback');
                 const optionBtns = Array.from(item.querySelectorAll('.quiz-option'));
 
+                // Soal isian (angka)
+                const chk = item.querySelector('.quiz-check');
+                if (chk) chk.addEventListener('click', () => {
+                    if (item.classList.contains('answered')) return;
+                    const inputs = Array.from(item.querySelectorAll('.qi'));
+                    const val = inputs.map(i => i.value.trim()).join(',');
+                    if (val === correctAnswer) {
+                        item.classList.add('answered');
+                        inputs.forEach(i => i.disabled = true);
+                        chk.disabled = true;
+                        feedbackEl.innerHTML = correctFeedback;
+                        feedbackEl.classList.remove('feedback-wrong');
+                        feedbackEl.classList.add('show', 'feedback-correct');
+                        const next = quizItems[idx + 1];
+                        if (next) setTimeout(() => next.classList.add('show'), 600);
+                        else { const d = document.getElementById('quiz-complete'); if (d) setTimeout(() => d.classList.add('show'), 600); }
+                    } else {
+                        feedbackEl.innerHTML = item.dataset.hint;
+                        feedbackEl.classList.remove('feedback-correct');
+                        feedbackEl.classList.add('show', 'feedback-wrong');
+                    }
+                });
+
                 optionBtns.forEach((btn) => {
                     btn.addEventListener('click', () => {
                         if (item.classList.contains('answered')) return; // soal ini sudah terjawab benar[cite: 1]
@@ -1536,7 +1655,7 @@
                             void btn.offsetWidth; // reset animasi supaya bisa berkedip lagi tiap klik[cite: 1]
                             btn.classList.add('wrong');
 
-                            feedbackEl.innerHTML = '💡 Belum tepat, coba lagi ya!';
+                            feedbackEl.innerHTML = item.dataset.hint || '💡 Belum tepat, coba lagi ya!';
                             feedbackEl.classList.remove('feedback-correct');
                             feedbackEl.classList.add('show', 'feedback-wrong');
 
@@ -1567,6 +1686,7 @@
             initZoomPan('kokoImageZoom');
             initClueChoices();
             initQuiz();
+            trayRender();
             videoElement = document.getElementById('introVideo');
             if (videoElement) {
                 videoElement.muted = true; // pastikan mute saat load[cite: 1]
