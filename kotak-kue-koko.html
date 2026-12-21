@@ -970,9 +970,17 @@
                    Ayo, dicoba!
                 </p>
             </div>
-            <!-- Gambar konsep pembagian -->
-            <div style="text-align:center; margin:10px 0;">
-                <img src="assets/scene-picnic.png" alt="Ilustrasi pembagian rata" style="max-width:100%; height:auto; border-radius:8px; background:#fff3e0; padding:8px;">
+
+            
+            <!-- VIDEO + GAMBAR di halaman depan (step 1) -->
+            <div class="media-placeholder">
+                <div class="video-wrapper">
+                    <video id="konsepVideo" src="assets/Video_Konsep.mp4" muted playsinline autoplay loop 
+                           style="width:420px; max-width:100%; background:#2d1f1a;"></video>
+                    <div style="display:flex; gap:8px; align-items:center; margin-top:4px;">
+                        <button class="mute-toggle" id="muteToggle" onclick="toggleMute()">🔊 Buka suara</button>
+                    </div>
+                </div>
             </div>
 
             <div class="partisi-box">
@@ -1693,6 +1701,13 @@
                 // Coba putar otomatis (autoplay sudah diset)[cite: 1]
                 videoElement.play().catch(e => console.log('Autoplay ditahan oleh browser'));
             }
+			videoElement = document.getElementById('konsepVideo');
+            if (videoElement) {
+                videoElement.muted = true; // pastikan mute saat load[cite: 1]
+                // Coba putar otomatis (autoplay sudah diset)[cite: 1]
+                videoElement.play().catch(e => console.log('Autoplay ditahan oleh browser'));
+            }
+
         };
     </script>
 </body>
